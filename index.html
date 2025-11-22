@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Recrutement Modérateur</title>
+  <link rel="icon" type="image/png" href="Pictures/Sans_titre_9.png">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+  <style>
+    /* ========== CSS simplifié pour la capture ========== */
+    :root { --bg1:#0b0b1a; --bg2:#191026; --neon1:#00fff0; --neon2:#ff4dd2; --accent:#6a00ff; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:'Orbitron',sans-serif; background:linear-gradient(135deg,var(--bg1),var(--bg2)); color:#fff; min-height:100vh; }
+    .viewport{display:flex; justify-content:center; padding:50px 20px;}
+    .panel{display:grid; grid-template-columns:1fr 520px; gap:30px; max-width:1100px; width:100%;}
+    .hero, .card{padding:25px; border-radius:14px; background:linear-gradient(180deg,rgba(10,10,12,0.6),rgba(8,8,10,0.5)); box-shadow:0 12px 40px rgba(0,0,0,0.6);}
+    h1 { color:var(--neon1); margin-bottom:10px; }
+    h2 { color:var(--neon2); margin-bottom:16px; }
+    label{display:block;margin:10px 0 6px;font-size:13px;color:#cfeff2;}
+    input, textarea, select{width:100%;padding:12px 14px;border-radius:10px;border:none;background:#0f0f14;color:#fff;outline:none;margin-bottom:10px;}
+    textarea{min-height:90px; resize:vertical;}
+    .checkbox-group{display:flex; flex-wrap:wrap; gap:10px; margin-bottom:12px;}
+    .checkbox-group label{background:rgba(255,255,255,0.02);padding:8px 10px;border-radius:8px;display:flex;align-items:center;gap:8px;font-size:13px;cursor:pointer;}
+    .actions{display:flex; gap:12px; margin-top:14px; flex-wrap:wrap;}
+    .btn{padding:12px 20px; border-radius:12px;font-weight:700;border:none;cursor:pointer;background:linear-gradient(90deg,var(--neon1),var(--accent));color:#001;}
+    .btn.secondary{background:transparent;color:var(--neon1);border:1px solid rgba(0,255,240,0.12);}
+    .success{margin-top:12px; display:none; color:#7fffcd; font-weight:700; text-align:center;}
+  </style>
+</head>
+<body>
+
+<div class="viewport">
+  <div class="panel">
+
+    <!-- Panel d'accueil -->
+    <div class="hero card" id="landingPanel">
+      <h1>Recrutement Modérateur</h1>
+      <p>Rejoins notre équipe pour garder le serveur sûr et agréable. Remplis le formulaire ci-dessous. Vous devez télécharger en PNG votre candidature pour ensuite l'envoyer à notre adresse courrier : <strong>kzrstudio.fr@gmail.com</strong>. Nous vous répondrons.</p>
+      <div class="actions">
+        <button class="btn" id="startBtn">Commencer la candidature</button>
+        <button class="btn secondary" id="downloadSampleBtn">Télécharger exemple PNG</button>
+      </div>
+    </div>
+
+    <!-- Formulaire candidature -->
+    <div class="card" id="formCard" style="display:none;">
+      <h2>Formulaire de candidature</h2>
+      <form id="recruitForm">
+        <!-- Questions principales -->
+        <label for="name">Nom complet :</label>
+        <input type="text" id="name" required>
+        <label for="email">Email :</label>
+        <input type="email" id="email" required>
+        <label for="age">Âge :</label>
+        <input type="text" id="age" required>
+
+        <label>Disponibilités (jours + horaires) :</label>
+        <div class="checkbox-group">
+          <!-- Exemples de disponibilités -->
+          <label><input type="checkbox" name="schedule" value="Lundi 8h-12h">Lundi 8h-12h</label>
+          <label><input type="checkbox" name="schedule" value="Lundi 12h-16h">Lundi 12h-16h</label>
+          <label><input type="checkbox" name="schedule" value="Lundi 16h-24h">Lundi 16h-24h</label>
+          <label><input type="checkbox" name="schedule" value="Mardi 8h-12h">Mardi 8h-12h</label>
+          <label><input type="checkbox" name="schedule" value="Mardi 12h-16h">Mardi 12h-16h</label>
+          <label><input type="checkbox" name="schedule" value="Mardi 16h-24h">Mardi 16h-24h</label>
+          <label><input type="checkbox" name="schedule" value="Mercredi 8h-12h">Mercredi 8h-12h</label>
+          <label><input type="checkbox" name="schedule" value="Mercredi 12h-16h">Mercredi 12h-16h</label>
+          <label><input type="checkbox" name="schedule" value="Mercredi 16h-24h">Mercredi 16h-24h</label>
+          <label><input type="checkbox" name="schedule" value="Jeudi 8h-12h">Jeudi 8h-12h</label>
+          <label><input type="checkbox" name="schedule" value="Jeudi 12h-16h">Jeudi 12h-16h</label>
+          <label><input type="checkbox" name="schedule" value="Jeudi 16h-24h">Jeudi 16h-24h</label>
+          <label><input type="checkbox" name="schedule" value="Vendredi 8h-12h">Vendredi 8h-12h</label>
+          <label><input type="checkbox" name="schedule" value="Vendredi 12h-16h">Vendredi 12h-16h</label>
+          <label><input type="checkbox" name="schedule" value="Vendredi 16h-24h">Vendredi 16h-24h</label>
+        </div>
+
+        <label for="motivation">Pourquoi voulez-vous devenir modérateur ?</label>
+        <textarea id="motivation" required></textarea>
+
+        <label for="experience">Avez-vous déjà été modérateur ?</label>
+        <select id="experience" required>
+          <option value="">Sélectionnez</option>
+          <option value="Oui">Oui</option>
+          <option value="Non">Non</option>
+        </select>
+
+        <label>Types de contenus que vous pouvez modérer :</label>
+        <div class="checkbox-group">
+          <label><input type="checkbox" name="contentType" value="Chat">Chat</label>
+          <label><input type="checkbox" name="contentType" value="Forums">Forums</label>
+          <label><input type="checkbox" name="contentType" value="Images">Images</label>
+          <label><input type="checkbox" name="contentType" value="Vidéos">Vidéos</label>
+        </div>
+
+        <label for="conflicts">À l’aise avec la résolution de conflits ?</label>
+        <select id="conflicts" required>
+          <option value="">Sélectionnez</option>
+          <option value="Oui">Oui</option>
+          <option value="Non">Non</option>
+        </select>
+
+        <!-- 25 questions supplémentaires -->
+        <label for="q1">1. Avez-vous déjà modéré une communauté en ligne ?</label>
+        <select id="q1"><option value="Oui">Oui</option><option value="Non">Non</option></select>
+        <label for="q2">2. Comment géreriez-vous un utilisateur irrespectueux ?</label><textarea id="q2"></textarea>
+        <label for="q3">3. Connaissez-vous les règles de notre serveur ?</label><textarea id="q3"></textarea>
+        <label for="q4">4. Que feriez-vous si un membre triche ?</label><textarea id="q4"></textarea>
+        <label for="q5">5. Êtes-vous disponible le week-end ?</label><textarea id="q5"></textarea>
+        <label for="q6">6. Comment réagiriez-vous face à un conflit entre membres ?</label><textarea id="q6"></textarea>
+        <label for="q7">7. Comment signaleriez-vous un bug ou un problème technique ?</label><textarea id="q7"></textarea>
+        <label for="q8">8. Êtes-vous à l’aise avec les outils de modération ?</label><textarea id="q8"></textarea>
+        <label for="q9">9. Pourquoi pensez-vous être un bon modérateur ?</label><textarea id="q9"></textarea>
+        <label for="q10">10. Comment géreriez-vous un spam massif ?</label><textarea id="q10"></textarea>
+        <label for="q11">11. Que feriez-vous si un membre vous provoque personnellement ?</label><textarea id="q11"></textarea>
+        <label for="q12">12. Comment encourageriez-vous le respect entre membres ?</label><textarea id="q12"></textarea>
+        <label for="q13">13. Que feriez-vous si vous remarquez une violation des règles ?</label><textarea id="q13"></textarea>
+        <label for="q14">14. Comment signaleriez-vous un problème grave à l’équipe ?</label><textarea id="q14"></textarea>
+        <label for="q15">15. Comment géreriez-vous un conflit d’intérêt personnel ?</label><textarea id="q15"></textarea>
+        <label for="q16">16. Que feriez-vous si un membre fait preuve d’agressivité ?</label><textarea id="q16"></textarea>
+        <label for="q17">17. Comment modéreriez-vous un chat animé ?</label><textarea id="q17"></textarea>
+        <label for="q18">18. Êtes-vous capable de rester neutre ?</label><textarea id="q18"></textarea>
+        <label for="q19">19. Comment géreriez-vous un faux compte ?</label><textarea id="q19"></textarea>
+        <label for="q20">20. Que feriez-vous si un membre partage des liens inappropriés ?</label><textarea id="q20"></textarea>
+        <label for="q21">21. Comment réagiriez-vous face à une insulte publique ?</label><textarea id="q21"></textarea>
+        <label for="q22">22. Que feriez-vous si un membre conteste vos décisions ?</label><textarea id="q22"></textarea>
+        <label for="q23">23. Comment géreriez-vous un troll sur le serveur ?</label><textarea id="q23"></textarea>
+        <label for="q24">24. Êtes-vous capable de travailler en équipe ?</label><textarea id="q24"></textarea>
+        <label for="q25">25. Que feriez-vous si un membre signale un autre membre injustement ?</label><textarea id="q25"></textarea>
+
+        <!-- Actions -->
+        <div class="actions">
+          <button type="button" class="btn" id="downloadPngBtn">Télécharger PNG</button>
+        </div>
+        <div class="success" id="successMessage">Candidature envoyée — merci !</div>
+      </form>
+    </div>
+
+  </div>
+</div>
+
+<script>
+emailjs.init("I7dqWYPYZfwMmT7MN");
+
+const startBtn = document.getElementById('startBtn');
+const landingPanel = document.getElementById('landingPanel');
+const formCard = document.getElementById('formCard');
+const downloadPngBtn = document.getElementById('downloadPngBtn');
+const successMessage = document.getElementById('successMessage');
+const downloadSampleBtn = document.getElementById('downloadSampleBtn');
+
+// Afficher le formulaire
+startBtn.addEventListener('click', () => {
+  landingPanel.style.display = 'none';
+  formCard.style.display = 'block';
+  window.scrollTo({top:0, behavior:'smooth'});
+});
+
+// Télécharger le PNG
+downloadPngBtn.addEventListener('click', () => {
+  const originalBg = formCard.style.background;
+  formCard.style.background = "#191026"; // fond sombre temporaire
+
+  html2canvas(formCard, {useCORS:true}).then(canvas=>{
+    const link = document.createElement("a");
+    link.download = `Candidature_${document.getElementById('name').value || 'Candidat'}.png`;
+    link.href = canvas.toDataURL("image/png");
+    link.click();
+
+    formCard.style.background = originalBg;
+    successMessage.textContent="PNG téléchargé !";
+    successMessage.style.display="block";
+    setTimeout(()=>successMessage.style.display="none",5000);
+  });
+});
+
+// Exemple PNG
+downloadSampleBtn.addEventListener('click', () => {
+  html2canvas(formCard, {useCORS:true}).then(canvas=>{
+    const link = document.createElement("a");
+    link.download = `Exemple_Candidature.png`;
+    link.href = canvas.toDataURL("image/png");
+    link.click();
+  });
+});
+</script>
+</body>
+</html>
